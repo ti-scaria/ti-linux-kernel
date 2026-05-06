@@ -288,6 +288,9 @@ static int tidss_probe(struct platform_device *pdev)
 #endif
 	}
 
+	/* Enable wakeup support for the DSS device */
+	device_init_wakeup(dev, true);
+
 	ret = tidss_modeset_init(tidss);
 	if (ret < 0) {
 		if (ret != -EPROBE_DEFER)
