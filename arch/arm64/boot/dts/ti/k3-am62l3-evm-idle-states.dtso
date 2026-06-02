@@ -47,6 +47,14 @@
 			min-residency-us = <10000>;
 		};
 
+		cluster_sleep_dummy: dummy {
+			compatible = "domain-idle-state";
+			arm,psci-suspend-param = <0x00000001>;
+			entry-latency-us = <200>;
+			exit-latency-us = <300>;
+			min-residency-us = <10000>;
+		};
+
 		main_sleep_dss: main-sleep-dss {
 			compatible = "domain-idle-state";
 			arm,psci-suspend-param = <0x2012236>;
@@ -153,7 +161,7 @@
 
 	CLUSTER_PD: power-controller-cluster {
 		#power-domain-cells = <0>;
-		domain-idle-states = <&cluster_sleep_0>;
+		domain-idle-states = <&cluster_sleep_dummy>;
 		power-domains = <&SYSTEM_PD>;
 	};
 
